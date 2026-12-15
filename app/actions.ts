@@ -11,8 +11,8 @@ const MIN_READINGS = 6;
 
 // Clean-air baseline: device in clean air (no food), after the 10-min preheat. Averages the last minute.
 export async function calibrate(_prev: string, form: FormData): Promise<string> {
-  const device = String(form.get("device") ?? "");
-  const token = String(form.get("token") ?? "");
+  const device = String(form.get("device") ?? "").trim();
+  const token = String(form.get("token") ?? "").trim(); // pasted tokens often carry a trailing space
   if (!DEVICE_CODE.test(device) || !token) return "Isi kode alat dan token kalibrasi.";
 
   const [dev] = await select<{ id: string; device_secrets: { calibration_token_hash: string } | null }>(
