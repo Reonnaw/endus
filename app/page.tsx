@@ -350,7 +350,7 @@ function Metric({ id, icon, title, unit, value, times, series, note }: {
 function GasTable({ rows }: { rows: GasRow[] }) {
   const groups = [
     { title: "Menentukan status", rows: rows.filter((r) => r.verdict) },
-    { title: "Info saja: gas bakar dan CO₂", rows: rows.filter((r) => !r.verdict) },
+    { title: "Kontrol silang: gas bakar dan CO₂ (untuk mengecek respons berasal dari makanan, bukan gangguan gas lain)", rows: rows.filter((r) => !r.verdict) },
   ];
   const max = THRESHOLD.tidakLayak * 1.4;
   return (

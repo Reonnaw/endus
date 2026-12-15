@@ -418,7 +418,7 @@ export function SensorArray3D({ sensors, calibrated, warn, bad }: { sensors: Sen
             <p className="mt-0.5 font-semibold">
               {t.value === null ? "Tidak terbaca" : calibrated ? `Respons ${num(t.value, 2)}` : `${num(t.value, 0)} count`}
             </p>
-            {calibrated && !t.verdict && <p className="text-xs text-muted">Info saja, tidak menentukan status</p>}
+            {calibrated && !t.verdict && <p className="text-xs text-muted">Sensor kontrol silang: mendeteksi gangguan gas lain</p>}
           </div>
         )}
       </div>
